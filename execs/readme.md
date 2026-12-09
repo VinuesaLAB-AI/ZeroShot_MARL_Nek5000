@@ -27,9 +27,8 @@ source ~/.bashrc.openmpi_ucx
 Use `drl` for `channel-run.sh`/`wing-run.sh` and `raw` for `nek-solo-run.sh`.
 The wrapper selects the case's solver version; the removed `--version` and
 `--case_name_v17` flags are unnecessary. See the
-[project README](../readme.md#compile-a-case) for the case/backend table and
-[configuration migration notes](../readme.md#configuration-migration-and-validation)
-for older YAMLs whose case directories have moved. Every learned-policy example
+[project README](../readme.md#compile-a-case) for compilation instructions.
+Every learned-policy example
 also needs its configured checkpoint and restart fields.
 
 ---

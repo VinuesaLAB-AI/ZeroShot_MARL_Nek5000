@@ -1,5 +1,10 @@
 # tsrs time-series post-processing
 
+> **Demonstration only.** The examples, notebook case selections, and example
+> figures illustrate the post-processing workflow; they are **not the final
+> results reported in the paper**. Adapt the inputs and analysis settings to
+> your own simulations.
+
 Three scripts turn the solver's `pts*` point time-series into figures, plus one
 that asks whether the record is good enough to draw them from, plus a notebook
 that does the whole thing for several cases at once:

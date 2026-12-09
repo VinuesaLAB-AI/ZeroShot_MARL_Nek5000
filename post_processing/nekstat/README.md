@@ -1,7 +1,14 @@
 # nekstat
 
+> **Configurations for your own simulations.** The files in [`configs/`](configs/)
+> are starting points for users who run their own Nek5000 simulations and then
+> post-process the resulting statistics. Update the input paths, case dependencies,
+> mesh, sampling window, physical parameters, and compiler/MPI settings to match
+> your run. The supplied examples demonstrate the workflow; their configurations
+> and example outputs are **not the final results reported in the paper**.
+
 Post-processing of **Nek5000 on-the-fly wing statistics** for NACA airfoil
-turbulent boundary-layer cases. The bundled production templates cover
+turbulent boundary-layer cases. The bundled example templates cover
 NACA-4412 at Re<sub>c</sub> = 200 000, AoA = 5°, and NACA-0012 at
 Re<sub>c</sub> = 200 000, AoA = 0°. A parallel KTH Framework/PSTAT2D workflow
 covers the `no_resize_lc` channel-flow case at Reb = 4600. The airfoil pipeline reads the

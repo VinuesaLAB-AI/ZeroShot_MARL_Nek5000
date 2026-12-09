@@ -228,6 +228,9 @@ Use `./utils/mv-data` to archive evaluation output and
 
 ## Citation
 
+To cite the code, use the Zenodo DOI:
+[10.5281/zenodo.25022817](https://doi.org/10.5281/zenodo.25022817).
+
 If you use this workflow in research, cite the
 [paper](https://arxiv.org/abs/2604.09434):
 

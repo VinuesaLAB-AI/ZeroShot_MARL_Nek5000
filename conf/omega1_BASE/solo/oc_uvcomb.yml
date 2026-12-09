@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Embedded, Python-free two-state proportional control for the Re_tau=207
-# lc_n7_UcombV case.
+# lc_n7_UcombV_Bewley case.
 #
 # This configuration deliberately has NO SB3 checkpoint dependency. The
 # generated actor is action = -alpha*(u'(y+=15)/2 - v'(y+=15)) at every
@@ -49,14 +49,14 @@ simulation:
     solver_version: 'v19'
     CASENAME: 'tcf'
     exeName: 'nek5000_solo'
-    compile_path: 'envs/cases/lc_n7_UcombV'
+    compile_path: 'envs/cases/lc_n7_UcombV_Bewley'
     shared_data_path: 'data/simulations/large_channel'
     shared_data_link: true
     restart_folder: 'data/restarts/rs6_lc_noresize_reth365'
 
     TOTCTRL: 128
     nproc: 512
-    lx1: 9
+    lx1: 8
     Lx: 6.28
     Ly: 1.0
     Lz: 3.14
@@ -73,7 +73,7 @@ simulation:
     y_sensing: 15.0
     # in visous units, calculate the spectra
     y_planes: [0,3,5,8,10,12,15,20,23,26,30,40,50,75,100,150,200]
-    gll_unique: 0
+    gll_unique: 1
     nzs: 1
     nxs: 1
     ys_bdf: 0.0

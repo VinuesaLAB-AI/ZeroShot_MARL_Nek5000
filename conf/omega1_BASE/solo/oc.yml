@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-# Embedded, Python-free opposition control for the Re_tau=207 lc_n7 case.
+# Embedded, Python-free opposition control for the Re_tau=207 lc_n7_Bewley case.
 #
-# Parity target: conf/omega1_BASE/lc-omega1-SS-oc.yml. This configuration
-# uses an analytic OC .pol file, so it deliberately has NO SB3 checkpoint
-# dependency. The generated actor is action = -v' at every solver step.
+# Physical setup matches conf/omega1_BASE/lc-omega1-SS-nes-org.yml.
+# The analytic policy has no SB3 checkpoint dependency.
+# OC applies action = -v' at every solver step.
 
 embedded:
     enabled: true
@@ -13,7 +13,7 @@ embedded:
     u_tau: [1.0]
     ctrl_max_amp: [1.0]
     net_precision: 8
-    # OC has 30,000 control cycles; record sparsely to avoid multi-GB output.
+    # OC runs for 60,000 solver steps; record sparsely to limit output size.
     # Freq = n_drl_TD3 * sample_freq
     rec_freq: 272 
     rec_bufsize: 2500
@@ -48,14 +48,14 @@ simulation:
     solver_version: 'v19'
     CASENAME: 'tcf'
     exeName: 'nek5000_solo'
-    compile_path: 'envs/cases/lc_n7'
+    compile_path: 'envs/cases/lc_n7_Bewley'
     shared_data_path: 'data/simulations/large_channel'
     shared_data_link: true
     restart_folder: 'data/restarts/rs6_lc_noresize_reth365'
 
     TOTCTRL: 128
     nproc: 512
-    lx1: 9
+    lx1: 8
     Lx: 6.28
     Ly: 1.0
     Lz: 3.14
@@ -64,7 +64,7 @@ simulation:
     Nz: 9
 
     # OC refreshes every solver step and uses no zero-net-mass-flux averaging,
-    # matching lc-omega1-SS-oc.yml.
+    # preserving the analytic reference controller.
     ndrl: 1
     znmf_avg: 0
     target_cfl: 2.0
@@ -72,16 +72,16 @@ simulation:
     y_sensing: 15.0
     # in visous units, calculate the spectra
     y_planes: [0,3,5,8,10,12,15,20,23,26,30,40,50,75,100,150,200]
-    gll_unique: 0
+    gll_unique: 1
     nzs: 1
     nxs: 1
     ys_bdf: 0.0
     amp_bdf: 0.0
     ret_bdf: 0.0
 
-    # numSteps is derived to nb_interactions * ndrl = 30000 at preparation.
+    # numSteps is derived to nb_interactions * ndrl = 60000 at preparation.
     stopAt: 'numSteps'
-    numSteps: 30000
+    numSteps: 60000
     dt: -4.0e-03
     tmax: 100000.0
     timeStepper: 'bdf3'

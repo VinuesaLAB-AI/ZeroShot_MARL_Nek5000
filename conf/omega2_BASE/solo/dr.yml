@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-# Embedded (Nek-solo) evaluation for omega2_BASE -- Re_tau = 280, mesh lc_n7.
+# Embedded (Nek-solo) evaluation for omega2_BASE -- Re_tau = 280, mesh lc_n7_Bewley.
 #
 #   ./execs/nek-solo-run.sh --config conf/omega2_BASE/solo/dr.yml
 #
-# Budget: 5000 control cycles = 125000 solver steps, shared by
+# Budget: 5000 control cycles = 90000 solver steps, shared by
 # every case in this folder so the four records are directly comparable.
 #
 # NOTE: agent_run_name is extrapolated from the omega1 naming
@@ -13,7 +13,7 @@
 embedded:
     enabled: true
     net_precision: 8
-    # Every 10th control cycle == every 250 solver steps,
+    # Every 10th control cycle == every 180 solver steps,
     # the same physical cadence as base.yml and oc.yml.
     rec_freq: 10
     rec_bufsize: 500
@@ -30,7 +30,7 @@ runner:
     if_eval           : true
     eval_freq         : 2
 
-    nb_episodes       : 200
+    nb_episodes       : 100
     nb_interactions   : 5000    # 5000 = 2x the training episode
     train_steps       : 300
     gradient_steps    : 64
@@ -71,14 +71,14 @@ simulation:
     CASENAME          : 'tcf'
     solver_version    : 'v19'
     exeName           : 'nek5000_solo'
-    compile_path      : 'envs/cases/lc_n7'
+    compile_path      : 'envs/cases/lc_n7_Bewley'
     restart_folder    : 'data/restarts/rs6_lc_noresize_new_reth515'
     shared_data_path  : 'data/simulations/large_channel'
     shared_data_link  : true
 
     TOTCTRL           : 128    # be consistent with SIZE
     nproc             : 512
-    ndrl              : 25
+    ndrl              : 18
     znmf_avg          : 1
     target_cfl        : 2.0
     retau             : 280.0
@@ -109,7 +109,7 @@ simulation:
     # .par file
     #--------------------------
     stopAt            : 'numSteps'
-    numSteps          : 125000    # nb_interactions * ndrl of the DRL case
+    numSteps          : 90000    # nb_interactions * ndrl of the DRL case
     dt                : -2.0e-03
     tmax              : 100000.0
     timeStepper       : 'bdf3'
@@ -139,4 +139,4 @@ simulation:
     CHKPINTERVAL      : 20000    # the run spans several jobs; needed by --resume
     AVSTEP            : 10
     IOSTEP            : 10000
-    SMPSTEP           : 25    # time-series sampling on the DRL control cadence
+    SMPSTEP           : 18    # time-series sampling on the DRL control cadence

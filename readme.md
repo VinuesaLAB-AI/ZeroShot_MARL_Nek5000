@@ -290,6 +290,19 @@ all flags. Repeated/comma-separated `--config` values run a sweep. For example,
 MPI ranks. It requires the **raw** build (`nek5000_solo`). Initialization sets
 `UPARAM(10)=1` for channels or `PARAM(91)=1` for wings.
 
+The channel configurations in `conf/omega*/solo/` select the corresponding
+`*_Bewley` cases for Type-I net-energy accounting during evaluation. Their
+physical setup, mesh, learned-policy scaling, and DRL update interval match
+the associated training YAML. Training continues to use the Type-II cases
+listed above. Build the SOLO configuration's `compile_path` with `--solver raw`.
+
+SOLO runs retain a longer evaluation budget: 5000 DRL control cycles, twice
+the training episode. Analytic opposition controllers update every solver
+step and run for the same physical duration; they retain their raw input
+scaling and disabled ZNMF correction. Diagnostic planes, statistics output,
+and restart cadence remain evaluation settings. For TCF-2, `ndrl=18` gives
+90,000 solver steps for each SOLO case; TSRS sampling is every 18 steps.
+
 ```bash
 # Learned large-channel controller; requires its checkpoint and restart fields
 ./execs/nek-solo-run.sh --config conf/omega1_BASE/solo/nes.yml
@@ -316,10 +329,10 @@ provided `oc_u.yml` and `oc_uvcomb.yml` use unnormalised observations.
 
 | Case | Policy input | Example configuration |
 | --- | --- | --- |
-| `lc_n7` | `[u', v']`, `npl_state: 2` | `conf/omega1_BASE/solo/nes.yml` |
-| `lc_n7_onlyU` | `[u']`, `npl_state: 1` | `conf/omega1_BASE/solo/oc_u.yml` |
+| `lc_n7_Bewley` | `[u', v']`, `npl_state: 2` | `conf/omega1_BASE/solo/nes.yml` |
+| `lc_n7_onlyU_Bewley` | `[u']`, `npl_state: 1` | `conf/omega1_BASE/solo/oc_u.yml` |
 | `lc_n7_onlyV` | `[v']`, `npl_state: 1` | `conf/omega1_BASE/exp_vonlys/lc-omega1-SS-nes-org-vonly.yml` |
-| `lc_n7_UcombV` | `[u', v']`, `npl_state: 2` | `conf/omega1_BASE/solo/oc_uvcomb.yml` |
+| `lc_n7_UcombV_Bewley` | `[u', v']`, `npl_state: 2` | `conf/omega1_BASE/solo/oc_uvcomb.yml` |
 | `naca4412_ref_SS_2540_vonly` | one wall-normal component | adapt a v17 meta config and one-input checkpoint |
 
 In `lc_n7_onlyV`, the recorder additionally stores both `[u', v']` for analysis;

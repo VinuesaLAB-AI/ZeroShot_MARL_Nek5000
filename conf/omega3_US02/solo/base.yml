@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Embedded (Nek-solo) evaluation for omega3_US02 -- Re_tau = 286, mesh lc_n11.
+# Embedded (Nek-solo) evaluation for omega3_US02 -- Re_tau = 286, mesh lc_n11_Bewley.
 #
 #   ./execs/nek-solo-run.sh --config conf/omega3_US02/solo/base.yml
 #
@@ -48,7 +48,7 @@ simulation:
     CASENAME          : 'tcf'
     solver_version    : 'v19'
     exeName           : 'nek5000_solo'
-    compile_path      : 'envs/cases/lc_n11'
+    compile_path      : 'envs/cases/lc_n11_Bewley'
     restart_folder    : 'data/restarts/rs6_lc_noresize_reth622_H162'
     shared_data_path  : 'data/simulations/large_channel'
     shared_data_link  : true
@@ -62,7 +62,7 @@ simulation:
     y_sensing         : 15.0
     nzs               : 1
     nxs               : 1
-    gll_unique        : 0
+    gll_unique        : 1
     ys_bdf            : 60.0
     amp_bdf           : 15.0
     ret_bdf           : 353.0

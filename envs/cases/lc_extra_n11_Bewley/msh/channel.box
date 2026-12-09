@@ -5,7 +5,7 @@
 #========================================================
 #
 Box                                       channel
--10 -8 -9                                  Nelx  Nely  Nelz
+-12 -9 -11                                 Nelx  Nely  Nelz
 0.0 1.0 1.0                               x0 x1 ratio
 0.0 1.0 1.0                               y0 y1 ratio
 0.0 1.0 1.0                               z0 z1 ratio

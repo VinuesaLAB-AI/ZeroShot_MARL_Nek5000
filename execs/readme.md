@@ -130,7 +130,7 @@ parameters, and `--` bridges the two. Run `execs/channel-run.sh --help` /
     -J solo-nes -t 24:00:00 --submit -- --nb-interactions 20000
 
 # large channel, Re_tau=207 / omega1 SS energy-gain controller.
-# First build lc_n7 once with --solver raw; auto sizing requests 512 Nek ranks.
+# First build lc_n7_Bewley with --solver raw; auto sizing requests 512 Nek ranks.
 ./execs/sjob-solo \
     --config conf/omega1_BASE/solo/nes.yml \
     -J lc-omega1-solo -t 24:00:00 --submit

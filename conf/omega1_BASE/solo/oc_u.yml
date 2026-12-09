@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # Embedded, Python-free streamwise proportional control for the Re_tau=207
-# lc_n7_onlyU case.
+# lc_n7_onlyU_Bewley case.
 #
 # This configuration deliberately has NO SB3 checkpoint dependency. The
 # generated actor is action = -alpha*u'(y+=15) at every solver step, where
@@ -49,7 +49,7 @@ simulation:
     solver_version: 'v19'
     CASENAME: 'tcf'
     exeName: 'nek5000_solo'
-    compile_path: 'envs/cases/lc_n7_onlyU'
+    compile_path: 'envs/cases/lc_n7_onlyU_Bewley'
     shared_data_path: 'data/simulations/large_channel'
     shared_data_link: true
     restart_folder: 'data/restarts/rs6_lc_noresize_reth365'

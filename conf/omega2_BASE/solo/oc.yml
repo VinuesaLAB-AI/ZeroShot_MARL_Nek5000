@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-# Embedded (Nek-solo) evaluation for omega2_BASE -- Re_tau = 280, mesh lc_n7.
+# Embedded (Nek-solo) evaluation for omega2_BASE -- Re_tau = 280, mesh lc_n7_Bewley.
 #
 #   ./execs/nek-solo-run.sh --config conf/omega2_BASE/solo/oc.yml
 #
-# Budget: 5000 control cycles = 125000 solver steps, shared by
+# Budget: 5000 control cycles = 90000 solver steps, shared by
 # every case in this folder so the four records are directly comparable.
 #
 # Opposition control: action = -v' at EVERY solver step, so ndrl = 1
-# and the budget is 5000 * 25 = 125000 interactions.
+# and the budget is 5000 * 18 = 90000 interactions.
 
 embedded:
     enabled: true
@@ -17,9 +17,9 @@ embedded:
     # runner.u_tau below stays the physical reference.
     u_tau: [1.0]
     ctrl_max_amp: [1.0]
-    # ndrl=1 here, so the stride is 10*25 solver steps --
+    # ndrl=1 here, so the stride is 10*18 solver steps --
     # the same physical cadence as nes.yml.
-    rec_freq: 250
+    rec_freq: 180
     rec_bufsize: 500
     resume: false
     coupled_recorder: true
@@ -34,7 +34,7 @@ runner:
     u_tau             : 0.061    # physical reference; the export scale is in embedded
     dUdy              : 16.9
 
-    nb_interactions   : 125000
+    nb_interactions   : 90000
     random_init       : 6
     rank              : 1
     agent_run_name    : 'lc_omega2_SS_oc_solonek'
@@ -51,7 +51,7 @@ simulation:
     CASENAME          : 'tcf'
     solver_version    : 'v19'
     exeName           : 'nek5000_solo'
-    compile_path      : 'envs/cases/lc_n7'
+    compile_path      : 'envs/cases/lc_n7_Bewley'
     restart_folder    : 'data/restarts/rs6_lc_noresize_new_reth515'
     shared_data_path  : 'data/simulations/large_channel'
     shared_data_link  : true
@@ -65,7 +65,7 @@ simulation:
     y_sensing         : 15.0
     nzs               : 1
     nxs               : 1
-    gll_unique        : 0
+    gll_unique        : 1
     ys_bdf            : 0.0
     amp_bdf           : 0.0
     ret_bdf           : 0.0
@@ -89,7 +89,7 @@ simulation:
     # .par file
     #--------------------------
     stopAt            : 'numSteps'
-    numSteps          : 125000    # nb_interactions * ndrl of the DRL case
+    numSteps          : 90000    # nb_interactions * ndrl of the DRL case
     dt                : -2.0e-03
     tmax              : 100000.0
     timeStepper       : 'bdf3'
@@ -119,4 +119,4 @@ simulation:
     CHKPINTERVAL      : 20000    # the run spans several jobs; needed by --resume
     AVSTEP            : 10
     IOSTEP            : 10000
-    SMPSTEP           : 25    # time-series sampling on the DRL control cadence
+    SMPSTEP           : 18    # time-series sampling on the DRL control cadence

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Embedded (Nek-solo) evaluation for omega4_US02 -- Re_tau = 338, mesh lc_extra_n11.
+# Embedded (Nek-solo) evaluation for omega4_US02 -- Re_tau = 338, mesh lc_extra_n11_Bewley.
 #
 #   ./execs/nek-solo-run.sh --config conf/omega4_US02/solo/nes.yml
 #
@@ -26,7 +26,7 @@ runner:
     if_eval           : true
     eval_freq         : 5
 
-    nb_episodes       : 200
+    nb_episodes       : 100
     nb_interactions   : 5000    # 5000 = 2x the training episode
     train_steps       : 300
     gradient_steps    : 64
@@ -67,7 +67,7 @@ simulation:
     CASENAME          : 'tcf'
     solver_version    : 'v19'
     exeName           : 'nek5000_solo'
-    compile_path      : 'envs/cases/lc_extra_n11'
+    compile_path      : 'envs/cases/lc_extra_n11_Bewley'
     restart_folder    : 'data/restarts/rs6_lc_noresize_reth856_H169'
     shared_data_path  : 'data/simulations/refined_large_channel'
     shared_data_link  : true
@@ -95,9 +95,9 @@ simulation:
     Lx                : 6.28
     Ly                : 1.0
     Lz                : 3.14
-    Nx                : 10
-    Ny                : 8
-    Nz                : 9
+    Nx                : 12
+    Ny                : 9
+    Nz                : 11
     y_planes          : [0,3,5,8,10,12,15,20,23,26,30,40,50,75,100,150,200,250,300]
 
     #--------------------------

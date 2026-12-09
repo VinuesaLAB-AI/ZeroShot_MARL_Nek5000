@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-# Embedded, Python-free TD3 Control for the Re_tau=207 lc_n7 case.
-# The nb_interactions = 4000 here to ensure the spectra is converged, but the actual number of control cycles is 2500.
+# Embedded, Python-free TD3 Control for the Re_tau=207 lc_n7_Bewley case.
+# Evaluation uses 5000 control cycles (twice the 2500-cycle training episode).
 
 embedded:
     enabled: true
     net_precision: 8
     # Writing every cycle would be about 8 GB for 2500 cycles at 512 ranks.
-    # Every tenth cycle retains a diagnostic trajectory at a manageable size.
+    # Every twelfth cycle retains a diagnostic trajectory at a manageable size.
     rec_freq: 12
     rec_bufsize: 4000
     resume: false
@@ -22,8 +22,8 @@ runner:
     if_eval          : True
     eval_freq        : 2
     
-    nb_episodes     : 200
-    nb_interactions : 5000 # Time steps in 1 episode t^+ = 1500  steps = nb_interact * ndrl 
+    nb_episodes     : 100
+    nb_interactions : 5000 # Evaluation: twice the training episode; steps = nb_interactions * ndrl
     train_steps     : 300
     gradient_steps  : 64      # For each training step, how many times we extract the off-policy history from the history buffer with batch size?
    
@@ -31,7 +31,7 @@ runner:
     rescale_actions : True
     learning_rate   : 1e-3
     batch_size      : 2048        # Since we have more envs, this should be sufficiently large
-    buffer_size     : 20_000_000
+    buffer_size     : 40000000
     learning_starts : 100
     tau             : 0.005
     
@@ -51,7 +51,7 @@ runner:
     # This was 301001 now we adpoted a new naming convention for the run name, which is more descriptive and easier to track
     agent_run_name  : "lc_omega1_SS_nes_org"  
     
-    evaluation      : False
+    evaluation      : true
     learnt_policy   : True
 
     u_tau           : 0.0630
@@ -67,8 +67,8 @@ runner:
 simulation: 
     CASENAME : "tcf"
     #I/O
-    exeName : 'nek5000'
-    compile_path   : "envs/cases/lc_n7"
+    exeName : 'nek5000_solo'
+    compile_path   : 'envs/cases/lc_n7_Bewley'
     restart_folder : "data/restarts/rs6_lc_noresize_reth365"
     shared_data_path: 'data/simulations/large_channel'
     shared_data_link: true
@@ -96,7 +96,7 @@ simulation:
     #------------------------
     # SIZE for interpolation Mesh
     #------------------------
-    lx1: 9
+    lx1: 8
     Lx: 6.28
     Ly: 1.0
     Lz: 3.14
@@ -109,7 +109,7 @@ simulation:
     #--------------------------
     ### General 
     stopAt : "numSteps"
-    numSteps : 500000       # Make it a bit longer so that the simulation not stops
+    numSteps : 60000       # Make it a bit longer so that the simulation not stops
     dt       : -4.0e-03
     tmax     : 100000.0
     timeStepper : "bdf3"
